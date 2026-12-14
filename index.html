@@ -1,9 +1,121 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Prajwal K - Personal Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prajwal K | Personal Portfolio</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+
+        nav {
+            background: #183153;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 20px;
+            font-size: 17px;
+        }
+
+        nav a:hover {
+            color: #70c1ff;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 70px;
+            padding: 40px;
+            flex-wrap: wrap;
+        }
+
+        .intro {
+            max-width: 500px;
+        }
+
+        .intro h1 {
+            color: #183153;
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .intro h2 {
+            color: #2874a6;
+            font-size: 25px;
+        }
+
+        .intro p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .profile-photo {
+            width: 280px;
+            height: 350px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 20px;
+            border: 6px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #183153;
+            color: white;
+            padding: 13px 25px;
+            margin: 10px 10px 0 0;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .btn:hover {
+            background: #2874a6;
+        }
+
+        footer {
+            background: #183153;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        @media (max-width: 650px) {
+            .hero {
+                gap: 30px;
+                padding: 30px 15px;
+            }
+
+            .intro h1 {
+                font-size: 34px;
+            }
+
+            .profile-photo {
+                width: 230px;
+                height: 290px;
+            }
+
+            nav a {
+                margin: 8px;
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -14,24 +126,49 @@
         <a href="biodata.html">Bio-data</a>
     </nav>
 
-    <div class="container">
-        <h1>Welcome to My Personal Website</h1>
+    <section class="hero">
 
-        <h2>Hello! I am Prajwal K</h2>
+        <div class="intro">
 
-        <p>
-            I am a student passionate about learning
-            new technologies and programming.
-        </p>
+            <h2>Hello, Welcome to My Portfolio!</h2>
 
-        <p>
-            This website contains my Resume and Bio-data.
-        </p>
+            <h1>I am Prajwal K</h1>
 
-        <button onclick="showMessage()">
-            Click Me
-        </button>
-    </div>
+            <h2>Engineering Student</h2>
+
+            <p>
+                I am a passionate student interested in
+                technology, programming and learning new skills.
+                I enjoy exploring new technologies and developing
+                creative solutions through programming.
+            </p>
+
+            <p>
+                Welcome to my personal portfolio.
+                Explore my Resume and Bio-data to know more about me.
+            </p>
+
+            <a href="resume.html" class="btn">
+                View My Resume
+            </a>
+
+            <a href="biodata.html" class="btn">
+                View Bio-data
+            </a>
+
+        </div>
+
+        <div>
+            <img src="prajwal-photo.webp.jpeg"
+                 alt="Photograph of Prajwal K"
+                 class="profile-photo">
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Prajwal K | Personal Portfolio Website</p>
+    </footer>
 
     <script src="script.js"></script>
 

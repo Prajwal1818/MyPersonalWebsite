@@ -91,6 +91,31 @@
             color: #666;
             font-size: 13px;
         }
+        .print-btn {
+    background: #183153;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+@media print {
+    nav, .print-btn {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .resume {
+        box-shadow: none;
+        margin: 0;
+        width: auto;
+    }
+}
     </style>
 </head>
 
@@ -103,6 +128,9 @@
 </nav>
 
 <div class="resume">
+    <button onclick="window.print()" class="print-btn">
+    Print Resume
+</button>
 
     <div class="header">
         <h1>PRAJWAL K</h1>
