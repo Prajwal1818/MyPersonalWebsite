@@ -1,140 +1,508 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Prajwal K | Personal Portfolio</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
     <style>
-        body {
+
+        * {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
+            padding: 0;
+            box-sizing: border-box;
         }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f7f9fc;
+            color: #18283e;
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION */
 
         nav {
-            background: #183153;
-            padding: 20px;
-            text-align: center;
+            width: 100%;
+            padding: 22px 9%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #101f35;
+            position: relative;
+            z-index: 10;
         }
 
-        nav a {
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
             color: white;
-            text-decoration: none;
-            margin: 20px;
-            font-size: 17px;
+            letter-spacing: 1px;
         }
 
-        nav a:hover {
-            color: #70c1ff;
+        .logo span {
+            color: #55b7ff;
         }
+
+        .nav-links {
+            display: flex;
+            gap: 38px;
+        }
+
+        .nav-links a {
+            color: #d5deeb;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #55b7ff;
+        }
+
+        .nav-contact {
+            border: 1px solid #55b7ff;
+            padding: 11px 20px;
+            border-radius: 6px;
+            color: white !important;
+        }
+
+        .nav-contact:hover {
+            background: #55b7ff;
+            color: #101f35 !important;
+        }
+
+        /* HERO SECTION */
 
         .hero {
-            min-height: 75vh;
+            min-height: 88vh;
+            padding: 70px 9%;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 70px;
-            padding: 40px;
+            justify-content: space-between;
+            gap: 65px;
+            background:
+                radial-gradient(circle at 85% 45%,
+                #dceeff 0%, #f7f9fc 45%, #f7f9fc 100%);
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 620px;
+            animation: appearLeft 1s ease;
+        }
+
+        .tag {
+            display: inline-block;
+            color: #1479c9;
+            background: #e3f2ff;
+            padding: 10px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(40px, 5vw, 65px);
+            line-height: 1.15;
+            font-weight: 800;
+            color: #142943;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 span {
+            color: #1688d4;
+        }
+
+        .profession {
+            font-size: 24px;
+            font-weight: 600;
+            color: #42617f;
+            margin-bottom: 25px;
+        }
+
+        .hero-content p {
+            color: #65758a;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 17px;
+        }
+
+        /* BUTTONS */
+
+        .hero-buttons {
+            display: flex;
             flex-wrap: wrap;
-        }
-
-        .intro {
-            max-width: 500px;
-        }
-
-        .intro h1 {
-            color: #183153;
-            font-size: 45px;
-            margin-bottom: 10px;
-        }
-
-        .intro h2 {
-            color: #2874a6;
-            font-size: 25px;
-        }
-
-        .intro p {
-            color: #555;
-            font-size: 18px;
-            line-height: 1.8;
-        }
-
-        .profile-photo {
-            width: 280px;
-            height: 350px;
-            object-fit: cover;
-            object-position: center;
-            border-radius: 20px;
-            border: 6px solid white;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            gap: 15px;
+            margin-top: 30px;
         }
 
         .btn {
             display: inline-block;
-            background: #183153;
-            color: white;
-            padding: 13px 25px;
-            margin: 10px 10px 0 0;
             text-decoration: none;
-            border-radius: 6px;
+            padding: 15px 25px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
 
-        .btn:hover {
-            background: #2874a6;
-        }
-
-        footer {
-            background: #183153;
+        .primary-btn {
+            background: #142943;
             color: white;
-            padding: 15px;
+            box-shadow: 0 7px 18px rgba(20, 41, 67, 0.15);
+        }
+
+        .primary-btn:hover {
+            background: #1688d4;
+            transform: translateY(-4px);
+        }
+
+        .secondary-btn {
+            border: 1.5px solid #142943;
+            color: #142943;
+        }
+
+        .secondary-btn:hover {
+            background: #142943;
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        /* PROFILE IMAGE */
+
+        .hero-image {
+            flex: 0 0 380px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            animation: appearRight 1s ease;
+        }
+
+        .image-frame {
+            position: relative;
+            padding: 12px;
+            border: 2px solid #b5dafa;
+            border-radius: 25px;
+            background: white;
+            box-shadow: 0 20px 50px rgba(25, 65, 105, 0.15);
+            transform: rotate(2deg);
+            transition: 0.4s;
+        }
+
+        .image-frame:hover {
+            transform: rotate(0deg) translateY(-7px);
+        }
+
+        .profile-photo {
+            width: 320px;
+            height: 410px;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 17px;
+        }
+
+        .image-label {
+            position: absolute;
+            bottom: 30px;
+            left: -35px;
+            background: #142943;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* ABOUT SECTION */
+
+        .about {
+            padding: 75px 9%;
+            text-align: center;
+            background: white;
+        }
+
+        .section-label {
+            color: #1688d4;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .about h2 {
+            font-size: 32px;
+            color: #142943;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 720px;
+            margin: auto;
+            color: #65758a;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* PORTFOLIO CARDS */
+
+        .portfolio {
+            padding: 75px 9%;
+            background: #f2f6fb;
             text-align: center;
         }
 
-        @media (max-width: 650px) {
-            .hero {
-                gap: 30px;
-                padding: 30px 15px;
+        .portfolio h2 {
+            font-size: 32px;
+            color: #142943;
+            margin-bottom: 35px;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 32px;
+            width: 280px;
+            border-radius: 12px;
+            text-align: left;
+            border: 1px solid #e5edf5;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(20, 41, 67, 0.09);
+        }
+
+        .card-icon {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            color: #142943;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #65758a;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .card a {
+            color: #1688d4;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .card a:hover {
+            color: #142943;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #101f35;
+            color: #bdc9d8;
+            padding: 25px 9%;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: #55b7ff;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes appearLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-35px);
             }
 
-            .intro h1 {
-                font-size: 34px;
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes appearRight {
+            from {
+                opacity: 0;
+                transform: translateX(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+
+            nav {
+                padding: 20px 5%;
+            }
+
+            .hero {
+                padding: 60px 6%;
+                gap: 35px;
+            }
+
+            .hero-image {
+                flex-basis: 300px;
             }
 
             .profile-photo {
-                width: 230px;
-                height: 290px;
+                width: 270px;
+                height: 350px;
             }
 
-            nav a {
-                margin: 8px;
-                font-size: 14px;
+            .image-label {
+                left: -15px;
             }
         }
+
+        @media (max-width: 650px) {
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-contact {
+                padding: 8px 12px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 50px 7%;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .profession {
+                font-size: 20px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                flex: none;
+            }
+
+            .profile-photo {
+                width: 240px;
+                height: 310px;
+            }
+
+            .image-label {
+                left: -20px;
+                bottom: 20px;
+            }
+
+            .about, .portfolio {
+                padding: 55px 7%;
+            }
+
+            .about h2, .portfolio h2 {
+                font-size: 27px;
+            }
+
+        }
+
     </style>
+
 </head>
 
 <body>
 
+    <!-- NAVIGATION BAR -->
+
     <nav>
-        <a href="index.html">Home</a>
-        <a href="resume.html">Resume</a>
-        <a href="biodata.html">Bio-data</a>
+
+        <div class="logo">
+            PRAJWAL<span>.</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="resume.html">Resume</a>
+
+            <a href="biodata.html">Bio-data</a>
+
+            <a href="resume.html" class="nav-contact">My Profile</a>
+
+        </div>
+
     </nav>
+
+
+    <!-- MAIN HOME SECTION -->
 
     <section class="hero">
 
-        <div class="intro">
+        <div class="hero-content">
 
-            <h2>Hello, Welcome to My Portfolio!</h2>
+            <div class="tag">
+                WELCOME TO MY PERSONAL PORTFOLIO
+            </div>
 
-            <h1>I am Prajwal K</h1>
+            <h1>
+                Hello, I'm <span>Prajwal K</span>
+            </h1>
 
-            <h2>Engineering Student</h2>
+            <div class="profession">
+                Engineering Student
+            </div>
 
             <p>
                 I am a passionate student interested in
@@ -148,29 +516,130 @@
                 Explore my Resume and Bio-data to know more about me.
             </p>
 
-            <a href="resume.html" class="btn">
-                View My Resume
-            </a>
+            <div class="hero-buttons">
 
-            <a href="biodata.html" class="btn">
-                View Bio-data
-            </a>
+                <a href="resume.html" class="btn primary-btn">
+                    Explore My Resume →
+                </a>
+
+                <a href="biodata.html" class="btn secondary-btn">
+                    View Bio-data
+                </a>
+
+            </div>
 
         </div>
 
-        <div>
-            <img src="prajwal-photo.webp.jpeg"
-                 alt="Photograph of Prajwal K"
-                 class="profile-photo">
+
+        <!-- YOUR PHOTO -->
+
+        <div class="hero-image">
+
+            <div class="image-frame">
+
+                <img src="prajwal-photo.webp.jpeg"
+                     alt="Prajwal K Profile Photograph"
+                     class="profile-photo">
+
+            </div>
+
+            <div class="image-label">
+                Engineering Student
+            </div>
+
         </div>
 
     </section>
 
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about">
+
+        <div class="section-label">
+            INTRODUCTION
+        </div>
+
+        <h2>About Me</h2>
+
+        <p>
+            I am an engineering student with an interest in
+            technology, programming and continuous learning.
+            I believe in improving my knowledge, developing
+            new skills and exploring opportunities to grow
+            in the field of technology.
+        </p>
+
+    </section>
+
+
+    <!-- MY DOCUMENTS SECTION -->
+
+    <section class="portfolio">
+
+        <div class="section-label">
+            EXPLORE MY PROFILE
+        </div>
+
+        <h2>My Documents</h2>
+
+        <div class="card-container">
+
+            <div class="card">
+
+                <div class="card-icon">📄</div>
+
+                <h3>My Resume</h3>
+
+                <p>
+                    Explore my resume to learn about my
+                    educational background, skills and
+                    professional information.
+                </p>
+
+                <a href="resume.html">
+                    View Resume →
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">👤</div>
+
+                <h3>My Bio-data</h3>
+
+                <p>
+                    Discover more about me through my
+                    personal information and educational
+                    details.
+                </p>
+
+                <a href="biodata.html">
+                    View Bio-data →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
     <footer>
-        <p>© 2026 Prajwal K | Personal Portfolio Website</p>
+
+        <p>
+            © 2026 <span>Prajwal K</span> |
+            Personal Portfolio Website
+        </p>
+
     </footer>
 
-    <script src="script.js"></script>
 
 </body>
+
 </html>
+```

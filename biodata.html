@@ -1,58 +1,500 @@
-
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Prajwal K - Bio-data</title>
-    <link rel="stylesheet" href="style.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prajwal K | Bio-data</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf2fb, #f8fbff);
+            color: #344054;
+            min-height: 100vh;
+        }
+
+        /* NAVIGATION BAR */
+
+        nav {
+            background: #101f35;
+            padding: 22px 9%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #55b7ff;
+        }
+
+        nav a {
+            color: #d5deeb;
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #55b7ff;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 900px;
+            margin: 55px auto;
+            padding: 45px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 45px rgba(20, 41, 67, 0.10);
+            border: 1px solid #e7edf5;
+        }
+
+        /* HEADER */
+
+        .heading {
+            text-align: center;
+            padding: 35px 20px;
+            background: linear-gradient(120deg, #101f35, #214c75);
+            border-radius: 12px;
+            color: white;
+            margin-bottom: 35px;
+        }
+
+        .heading .tag {
+            color: #72c5ff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .heading h1 {
+            font-size: 34px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #d7e4f2;
+            font-size: 14px;
+        }
+
+        /* SECTION HEADING */
+
+        .section-title {
+            color: #142943;
+            font-size: 19px;
+            font-weight: 800;
+            border-bottom: 2px solid #1688d4;
+            padding-bottom: 10px;
+            margin-bottom: 22px;
+            letter-spacing: 0.5px;
+        }
+
+        /* DETAILS GRID */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .detail-card {
+            background: #f5f9fd;
+            border: 1px solid #e3edf7;
+            border-radius: 9px;
+            padding: 17px 19px;
+            transition: 0.3s;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-3px);
+            border-color: #8bcaff;
+            box-shadow: 0 7px 18px rgba(22, 136, 212, 0.08);
+        }
+
+        .detail-label {
+            display: block;
+            color: #1688d4;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
+        }
+
+        .detail-value {
+            color: #263b55;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* PERSONAL SECTION */
+
+        .personal-section {
+            margin-top: 38px;
+        }
+
+        .family-card {
+            background: #f5f9fd;
+            border-left: 4px solid #1688d4;
+            padding: 18px 22px;
+            border-radius: 7px;
+            margin-bottom: 13px;
+        }
+
+        .family-card b {
+            color: #142943;
+            font-size: 14px;
+        }
+
+        .family-card p {
+            color: #526174;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* PRINT BUTTON */
+
+        .print-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .print-section button {
+            background: #142943;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .print-section button:hover {
+            background: #1688d4;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            border-top: 1px solid #e5ebf2;
+            margin-top: 35px;
+            padding-top: 22px;
+            color: #8492a6;
+            font-size: 12px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 650px) {
+
+            nav {
+                flex-direction: column;
+                gap: 18px;
+                padding: 20px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 12px;
+            }
+
+            .container {
+                margin: 25px 12px;
+                padding: 20px;
+            }
+
+            .heading {
+                padding: 30px 12px;
+            }
+
+            .heading h1 {
+                font-size: 27px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        /* PRINT SETTINGS */
+
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+
+        @media print {
+
+            body {
+                background: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            nav, .print-section {
+                display: none !important;
+            }
+
+            .container {
+                max-width: none;
+                margin: 0;
+                padding: 0;
+                border: none;
+                box-shadow: none;
+            }
+
+            .detail-card:hover {
+                transform: none;
+                box-shadow: none;
+            }
+
+            .heading {
+                border-radius: 0;
+            }
+
+            .detail-card, .family-card {
+                break-inside: avoid;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
+
+    <!-- NAVIGATION -->
+
     <nav>
-        <a href="index.html">Home</a>
-        <a href="resume.html">Resume</a>
-        <a href="biodata.html">Bio-data</a>
+
+        <div class="logo">
+            PRAJWAL<span>.</span>
+        </div>
+
+        <div>
+
+            <a href="index.html">Home</a>
+
+            <a href="resume.html">Resume</a>
+
+            <a href="biodata.html">Bio-data</a>
+
+        </div>
+
     </nav>
+
+
+    <!-- MAIN BIO-DATA -->
 
     <div class="container">
 
-        <h1>MY BIO-DATA</h1>
-        <p class="subtitle">Personal Information</p>
 
-        <div class="details">
+        <!-- PAGE HEADER -->
 
-            <p><b>Name:</b> Prajwal K</p>
-            <p><b>Date of Birth:</b> 13/12/2006</p>
-            <p><b>Gender:</b> Male</p>
-            <p><b>Nationality:</b> Indian</p>
-            <p><b>Languages Known:</b> English, Kannada, Hindi</p>
-            <p><b>Address:</b> Kundapura, Karnataka</p>
-            <p><b>Email:</b> Pajju1817@gmail.com</p>
-            <p><b>Hobbies:</b> Playing Games</p>
+        <div class="heading">
 
-        </div>
+            <div class="tag">
+                PERSONAL PROFILE
+            </div>
 
-        <h3>Personal Details</h3>
+            <h1>MY BIO-DATA</h1>
 
-        <div class="details">
-
-            <p><b>Mother's Name:</b> Sri Latha.G</p>
-            <p><b>Marital Status:</b> Single</p>
+            <p>Personal Information & Family Details</p>
 
         </div>
 
-        <!-- Print Button -->
+
+        <!-- PERSONAL INFORMATION -->
+
+        <h2 class="section-title">
+            Personal Information
+        </h2>
+
+
+        <div class="details-grid">
+
+
+            <div class="detail-card">
+
+                <span class="detail-label">Full Name</span>
+
+                <div class="detail-value">
+                    Prajwal K
+                </div>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <span class="detail-label">Date of Birth</span>
+
+                <div class="detail-value">
+                    13/12/2006
+                </div>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <span class="detail-label">Gender</span>
+
+                <div class="detail-value">
+                    Male
+                </div>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <span class="detail-label">Nationality</span>
+
+                <div class="detail-value">
+                    Indian
+                </div>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <span class="detail-label">Languages Known</span>
+
+                <div class="detail-value">
+                    English, Kannada, Hindi
+                </div>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <span class="detail-label">Address</span>
+
+                <div class="detail-value">
+                    Kundapura, Karnataka
+                </div>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <span class="detail-label">Email Address</span>
+
+                <div class="detail-value">
+                    Pajju1817@gmail.com
+                </div>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <span class="detail-label">Hobbies</span>
+
+                <div class="detail-value">
+                    Playing Games
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- FAMILY DETAILS -->
+
+        <div class="personal-section">
+
+            <h2 class="section-title">
+                Family & Personal Details
+            </h2>
+
+
+            <div class="family-card">
+
+                <b>Mother's Name</b>
+
+                <p>Sri Latha.G</p>
+
+            </div>
+
+
+            <div class="family-card">
+
+                <b>Marital Status</b>
+
+                <p>Single</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRINT BUTTON -->
+
         <div class="print-section">
+
             <button onclick="window.print()">
                 Print Bio-data
             </button>
+
         </div>
 
+
+        <!-- FOOTER -->
+
         <footer>
+
             © 2026 Prajwal K | All Rights Reserved
+
         </footer>
+
 
     </div>
 
 </body>
+
 </html>
+```
